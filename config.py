@@ -1,0 +1,6 @@
+# Finite field size
+P = 172035116406933162231178957667602464769
+FP_LENGTH = 128
+# Key for generation of MAC values
+ALPHA = 47930551776373196495889843420806917093
+# Task-specific variables

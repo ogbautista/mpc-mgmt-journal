@@ -1,0 +1,227 @@
+general:
+  stop_time: 1 min
+  log_level: debug
+
+host_option_defaults:
+  pcap_enabled: true
+
+network:
+  graph:
+    type: gml
+    inline: |
+      graph [
+        directed 0
+        node [
+          id 0
+        ]
+        node [
+          id 1
+        ]
+        node [
+          id 2
+        ]
+        node [
+          id 3
+        ]
+        node [
+          id 4
+        ]
+        node [
+          id 5
+        ]
+        node [
+          id 6
+        ]
+        node [
+          id 7
+        ]
+        edge [
+          source 0
+          target 1
+          latency "7 ms"
+        ]
+        edge [
+          source 0
+          target 2
+          latency "7 ms"
+        ]
+        edge [
+          source 0
+          target 3
+          latency "7 ms"
+        ]
+        edge [
+          source 0
+          target 4
+          latency "7 ms"
+        ]
+        edge [
+          source 0
+          target 5
+          latency "7 ms"
+        ]
+        edge [
+          source 0
+          target 6
+          latency "7 ms"
+        ]
+        edge [
+          source 0
+          target 7
+          latency "7 ms"
+        ]
+        edge [
+          source 2
+          target 1
+          latency "9 ms"
+        ]
+        edge [
+          source 2
+          target 4
+          latency "9 ms"
+        ]
+        edge [
+          source 2
+          target 5
+          latency "9 ms"
+        ]
+        edge [
+          source 2
+          target 6
+          latency "9 ms"
+        ]
+        edge [
+          source 2
+          target 7
+          latency "9 ms"
+        ]
+        edge [
+          source 1
+          target 3
+          latency "9 ms"
+        ]
+        edge [
+          source 0
+          target 0
+          latency "1 ms"
+        ]
+        edge [
+          source 1
+          target 1
+          latency "1 ms"
+        ]
+        edge [
+          source 2
+          target 2
+          latency "9 ms"
+        ]
+        edge [
+          source 3
+          target 3
+          latency "1 ms"
+        ]
+        edge [
+          source 4
+          target 4
+          latency "1 ms"
+        ]
+        edge [
+          source 5
+          target 5
+          latency "1 ms"
+        ]
+        edge [
+          source 6
+          target 6
+          latency "1 ms"
+        ]
+        edge [
+          source 7
+          target 7
+          latency "1 ms"
+        ]
+      ]
+
+x-templates:
+  - &base_client
+      bandwidth_up: "50 Mbit"
+      bandwidth_down: "400 Mbit"
+      host_options:
+        log_level: debug
+      processes:
+      - path: python3
+        args: -m mpcframework.client
+        environment:
+          PYTHONPATH: /home/oscar/github/journal_2025
+        start_time: 1
+        expected_final_state: running
+
+hosts:
+  server:
+    network_node_id: 0
+    bandwidth_up: "300 Mbit"
+    bandwidth_down: "500 Mbit"
+    host_options:
+      log_level: debug
+    processes:
+    - path: python3
+      args: -m mpcframework.tmanager
+      expected_final_state: running
+      environment:
+        PYTHONPATH: /home/oscar/github/journal_2025
+
+  mpcs1: &mpcs_host
+    network_node_id: 2
+    bandwidth_up: "500 Mbit"
+    bandwidth_down: "500 Mbit"
+    host_options:
+      log_level: debug
+    processes:
+    - path: python3
+      args: -m mpcframework.mpcs
+      environment:
+        PYTHONPATH: /home/oscar/github/journal_2025
+      start_time: 1
+      expected_final_state: running
+  mpcs2: *mpcs_host
+  mpcs3: *mpcs_host
+  mpcs4: *mpcs_host
+  mpcs5: *mpcs_host
+  mpcs6: *mpcs_host
+  mpcs7: *mpcs_host
+  mpcs8: *mpcs_host
+  mpcs9: *mpcs_host
+  mpcs10: *mpcs_host
+
+  verifier1: &verifier_host
+    network_node_id: 1
+    bandwidth_up: "300 Mbit"
+    bandwidth_down: "500 Mbit"
+    host_options:
+      log_level: debug
+    processes:
+    - path: python3
+      args: -m mpcframework.verifier
+      environment:
+        PYTHONPATH: /home/oscar/github/journal_2025
+      start_time: 1
+      expected_final_state: running
+
+  client1:
+    <<: *base_client
+    network_node_id: 3
+    bandwidth_up: "100 Mbit"
+    bandwidth_down: "400 Mbit"
+  client2:
+    <<: *base_client
+    network_node_id: 4
+  client3:
+    <<: *base_client
+    network_node_id: 5
+  client4:
+    <<: *base_client
+    network_node_id: 6
+  client5:
+    <<: *base_client
+    network_node_id: 7
+
